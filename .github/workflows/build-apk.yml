@@ -19,10 +19,25 @@ jobs:
           npm install -g cordova
           cordova create TechHubApp com.vinura.techhub "TECH HUB AL"
           cd TechHubApp
-          cat << 'EOF' > config.xml
-          <?xml version='1.0' encoding='utf-8'?>
-          
-          EOF
+          python3 - << 'PY'
+          import pathlib
+          p = pathlib.Path("config.xml")
+          s = p.read_text()
+          extra = '''
+              <allow-intent href="http://*/*" />
+              <allow-intent href="https://*/*" />
+              <allow-navigation href="*" />
+              <preference name="MixedContentMode" value="0" />
+              <preference name="AllowInlineMediaPlayback" value="true" />
+              <preference name="AutoHideSplashScreen" value="true" />
+              <preference name="SplashScreenDelay" value="0" />
+              <preference name="FadeSplashScreen" value="false" />
+              <preference name="ShowSplashScreenSpinner" value="false" />
+          '''
+          s = s.replace("</widget>", extra + "</widget>")
+          p.write_text(s)
+          print(p.read_text())
+          PY
           cat << 'EOF' > www/index.html
           <!DOCTYPE html>
           <html>
