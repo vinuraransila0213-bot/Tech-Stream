@@ -4,13 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tech Stream Past Papers and Answers</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#000000">
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
-  </script>
+  <link rel="manifest" href="/Tech-Stream/manifest.json" />
+  <meta name="theme-color" content="#000000" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -262,6 +257,14 @@
       localUrls[currentDocType] = URL.createObjectURL(file);
       switchDoc(currentDocType);
       input.value = '';
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register('/Tech-Stream/sw.js', { scope: '/Tech-Stream/' })
+          .catch((err) => console.error('Service Worker registration failed:', err));
+      });
     }
 
     renderPapers();
