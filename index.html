@@ -1,240 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tech Stream Past Papers and Answers</title>
-  <meta name="theme-color" content="#000000" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="pdf.min.js"></script>
-  <style>
-    body { font-family: 'Inter', sans-serif; background-color: #FAF9F6; color: #0F172A; }
-    #pdfPages canvas { width: 100%; height: auto; display: block; margin: 0 auto 10px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Stream Past Papers and Answers</title>
+<script src="pdf.min.js"></script>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, Roboto, sans-serif; background: #FAF9F6; color: #0F172A; }
+  header { background: #fff; border-bottom: 1px solid #E2E8F0; position: sticky; top: 0; z-index: 30; padding: 14px 16px; }
+  .head { max-width: 1100px; margin: auto; display: flex; align-items: center; gap: 14px; }
+  .logo { width: 44px; height: 44px; border-radius: 14px; background: #4338CA; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  h1 { font-size: 18px; font-weight: 800; line-height: 1.25; }
+  .sub { font-size: 12px; color: #64748B; font-weight: 600; margin-top: 2px; }
+  main { max-width: 1100px; margin: auto; padding: 18px 14px 30px; }
+  .panel { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 14px; margin-bottom: 20px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tab { border: 0; padding: 9px 16px; border-radius: 12px; font-size: 13px; font-weight: 800; background: #F1F5F9; color: #334155; cursor: pointer; }
+  .tab.active { background: #4338CA; color: #fff; }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+  .filters input { flex: 2; min-width: 200px; }
+  .filters select { flex: 1; min-width: 140px; }
+  input, select { padding: 10px 12px; background: #FAF9F6; border: 1px solid #E2E8F0; border-radius: 12px; font-size: 13px; color: #1E293B; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-body { padding: 18px; }
+  .badges { display: flex; gap: 8px; margin-bottom: 12px; }
+  .badge { padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; border: 1px solid; }
+  .b-SFT { background: #EEF2FF; color: #4338CA; border-color: #C7D2FE; }
+  .b-ET { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+  .b-ICT { background: #F1F5F9; color: #334155; border-color: #CBD5E1; }
+  .year { background: #0F172A; color: #fff; border-color: #0F172A; }
+  .card h2 { font-size: 15px; font-weight: 800; line-height: 1.4; }
+  .card-foot { padding: 12px 16px; background: #FAF9F6; border-top: 1px solid #F1F5F9; display: flex; gap: 8px; }
+  .btn { flex: 1; border: 0; padding: 11px 6px; border-radius: 12px; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .blue { background: #4338CA; }
+  .green { background: #059669; }
+  #modal { position: fixed; inset: 0; z-index: 50; background: rgba(2,6,23,.85); display: none; padding: 8px; }
+  #modal.open { display: flex; }
+  .viewer { background: #fff; border-radius: 16px; width: 100%; max-width: 1100px; margin: auto; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+  .vhead { background: #0F172A; color: #fff; padding: 12px 14px; }
+  .meta { display: inline-block; background: #4F46E5; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+  .vtitle { font-size: 13px; font-weight: 800; margin-top: 6px; }
+  .vbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+  .vbtn { border: 0; padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; background: #1E293B; color: #E2E8F0; cursor: pointer; }
+  .vbtn.on-paper { background: #4F46E5; color: #fff; }
+  .vbtn.on-answer { background: #059669; color: #fff; }
+  .icon-btn { width: 34px; height: 34px; padding: 0; font-size: 16px; }
+  .filebar { padding: 8px 14px; background: #fff; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+  .filebar b { color: #334155; }
+  #status { color: #64748B; white-space: nowrap; }
+  #pages { flex: 1; overflow: auto; padding: 8px; background: #E2E8F0; }
+  #pages canvas { display: block; margin: 0 auto 10px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.2); height: auto; }
+  .empty { grid-column: 1 / -1; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 30px; text-align: center; color: #64748B; font-size: 14px; }
+</style>
 </head>
-<body class="min-h-screen flex flex-col antialiased">
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-      <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-2xl bg-indigo-700 text-white flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-graduation-cap text-lg"></i>
-        </div>
-        <div>
-          <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">Tech Stream Past Papers and Answers</h1>
-          <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">SFT (2015–2026) • ET (2015–2026) • ICT (2011–2026)</p>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
-    <section class="bg-white rounded-2xl border border-slate-200 p-4 mb-6 space-y-3">
-      <div class="flex flex-wrap items-center gap-2" id="subjectTabs">
-        <button type="button" data-subject="ALL" onclick="setSubject('ALL')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white cursor-pointer">All</button>
-        <button type="button" data-subject="SFT" onclick="setSubject('SFT')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer">SFT <span class="text-[11px] font-medium opacity-75">(2015–2026)</span></button>
-        <button type="button" data-subject="ET" onclick="setSubject('ET')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer">ET <span class="text-[11px] font-medium opacity-75">(2015–2026)</span></button>
-        <button type="button" data-subject="ICT" onclick="setSubject('ICT')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer">ICT <span class="text-[11px] font-medium opacity-75">(2011–2026)</span></button>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-        <div class="sm:col-span-8 relative">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-          <input type="text" id="searchInput" oninput="renderPapers()" placeholder="Search by year or subject (e.g., 2024, SFT, ET, ICT)..." class="w-full pl-9 pr-4 py-2 bg-[#FAF9F6] border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600" />
-        </div>
-        <div class="sm:col-span-4">
-          <select id="yearSelect" onchange="renderPapers()" class="w-full px-3.5 py-2 bg-[#FAF9F6] border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600">
-            <option value="ALL">All Years (2011–2026)</option>
-          </select>
-        </div>
-      </div>
-    </section>
-    <section id="papersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></section>
-  </main>
-
-  <div id="viewerModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 flex flex-col p-2 sm:p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl mx-auto flex-grow flex flex-col overflow-hidden">
-      <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
-        <div class="min-w-0">
-          <span id="viewerMeta" class="inline-block px-2 py-0.5 rounded bg-indigo-600 text-xs font-bold">SFT • 2026</span>
-          <h2 id="viewerTitle" class="text-xs sm:text-sm font-bold truncate mt-1"></h2>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" id="tabPaper" onclick="switchDoc('paper')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">View Paper</button>
-          <button type="button" id="tabAnswer" onclick="switchDoc('answer')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 cursor-pointer">Answer Sheet</button>
-          <label class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold cursor-pointer">
-            <i class="fa-solid fa-folder-open mr-1"></i>Local PDF
-            <input type="file" accept="application/pdf,.pdf" class="hidden" onchange="loadLocalPdf(this)" />
-          </label>
-          <button type="button" onclick="closeViewer()" class="w-8 h-8 rounded-lg bg-slate-800 text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-      </div>
-      <div id="viewerBody" class="flex-grow bg-slate-100 flex flex-col overflow-hidden"></div>
+<body>
+<header>
+  <div class="head">
+    <div class="logo">🎓</div>
+    <div>
+      <h1>Tech Stream Past Papers and Answers</h1>
+      <p class="sub">SFT (2015–2026) • ET (2015–2026) • ICT (2011–2026)</p>
     </div>
   </div>
+</header>
 
-  <script>
-    if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
+<main>
+  <section class="panel">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-sub="ALL" onclick="setSubject('ALL')">All</button>
+      <button class="tab" data-sub="SFT" onclick="setSubject('SFT')">SFT (2015–2026)</button>
+      <button class="tab" data-sub="ET" onclick="setSubject('ET')">ET (2015–2026)</button>
+      <button class="tab" data-sub="ICT" onclick="setSubject('ICT')">ICT (2011–2026)</button>
+    </div>
+    <div class="filters">
+      <input type="text" id="search" oninput="render()" placeholder="Search by year or subject (e.g., 2024, SFT, ET, ICT)...">
+      <select id="yearSel" onchange="render()"><option value="ALL">All Years (2011–2026)</option></select>
+    </div>
+  </section>
+  <section id="grid"></section>
+</main>
 
-    const SUBJECTS = {
-      SFT: { label: 'Science for Technology', from: 2015, to: 2026, pill: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-      ET: { label: 'Engineering Technology', from: 2015, to: 2026, pill: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-      ICT: { label: 'Information & Communication Technology', from: 2011, to: 2026, pill: 'bg-slate-100 text-slate-700 border-slate-300' }
-    };
+<div id="modal">
+  <div class="viewer">
+    <div class="vhead">
+      <span class="meta" id="vMeta"></span>
+      <div class="vtitle" id="vTitle"></div>
+      <div class="vbtns">
+        <button class="vbtn" id="tabPaper" onclick="switchDoc('paper')">View Paper</button>
+        <button class="vbtn" id="tabAnswer" onclick="switchDoc('answer')">Answer Sheet</button>
+        <button class="vbtn icon-btn" onclick="changeZoom(-0.25)">−</button>
+        <button class="vbtn icon-btn" onclick="changeZoom(0.25)">+</button>
+        <label class="vbtn">📁 Local PDF<input type="file" accept="application/pdf,.pdf" hidden onchange="loadLocal(this)"></label>
+        <button class="vbtn icon-btn" onclick="closeViewer()">✕</button>
+      </div>
+    </div>
+    <div class="filebar"><b id="fileName"></b><span id="status"></span></div>
+    <div id="pages"></div>
+  </div>
+</div>
 
-    let selectedSubject = 'ALL';
-    let currentItem = null;
-    let currentDocType = 'paper';
-    let localUrls = { paper: null, answer: null };
-    let renderToken = 0;
+<script>
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
 
-    const items = [];
-    for (const [sub, info] of Object.entries(SUBJECTS)) {
-      const low = sub.toLowerCase();
-      for (let y = info.to; y >= info.from; y--) {
-        items.push({
-          id: low + '-' + y, subject: sub, year: y,
-          title: y + ' G.C.E. A/L ' + sub + ' (' + info.label + ') — Paper I & II',
-          paperPath: y + '-' + low + '-paper.pdf',
-          answerPath: y + '-' + low + '-answers.pdf',
-          paperFile: y + '-' + low + '-paper.pdf',
-          answerFile: y + '-' + low + '-answers.pdf'
-        });
-      }
+var SUBJECTS = {
+  SFT: { label: 'Science for Technology', from: 2015, to: 2026 },
+  ET: { label: 'Engineering Technology', from: 2015, to: 2026 },
+  ICT: { label: 'Information & Communication Technology', from: 2011, to: 2026 }
+};
+var items = [], selectedSubject = 'ALL', currentItem = null, currentDoc = 'paper';
+var localUrls = { paper: null, answer: null }, renderToken = 0, pdfZoom = 1;
+
+Object.keys(SUBJECTS).forEach(function (sub) {
+  var info = SUBJECTS[sub], low = sub.toLowerCase();
+  for (var y = info.to; y >= info.from; y--) {
+    items.push({
+      id: low + '-' + y, subject: sub, year: y,
+      title: y + ' G.C.E. A/L ' + sub + ' (' + info.label + ') — Paper I & II',
+      paper: y + '-' + low + '-paper.pdf',
+      answer: y + '-' + low + '-answers.pdf'
+    });
+  }
+});
+
+var yearSel = document.getElementById('yearSel');
+for (var y = 2026; y >= 2011; y--) {
+  var o = document.createElement('option');
+  o.value = y; o.textContent = y;
+  yearSel.appendChild(o);
+}
+
+function setSubject(sub) {
+  selectedSubject = sub;
+  document.querySelectorAll('#tabs .tab').forEach(function (b) {
+    b.classList.toggle('active', b.dataset.sub === sub);
+  });
+  render();
+}
+
+function render() {
+  var q = document.getElementById('search').value.trim().toLowerCase();
+  var yr = yearSel.value;
+  var list = items.filter(function (it) {
+    return (selectedSubject === 'ALL' || it.subject === selectedSubject)
+      && (yr === 'ALL' || String(it.year) === yr)
+      && (!q || it.title.toLowerCase().indexOf(q) > -1);
+  });
+  var grid = document.getElementById('grid');
+  if (!list.length) { grid.innerHTML = '<div class="empty">No papers found.</div>'; return; }
+  grid.innerHTML = list.map(function (it) {
+    return '<article class="card"><div class="card-body">'
+            + '<div class="badges"><span class="badge b-' + it.subject + '">' + it.subject + '</span>'
+            + '<span class="badge year">' + it.year + '</span></div>'
+            + '<h2>' + it.title + '</h2></div>'
+            + '<div class="card-foot">'
+            + '<button class="btn blue" onclick="openViewer(\'' + it.id + '\',\'paper\')">📄 View Paper</button>'
+            + '<button class="btn green" onclick="openViewer(\'' + it.id + '\',\'answer\')">✅ Answer Sheet</button>'
+            + '</div></article>';
+  }).join('');
+}
+
+function openViewer(id, doc) {
+  currentItem = items.filter(function (x) { return x.id === id; })[0];
+  if (!currentItem) return;
+  pdfZoom = 1;
+  localUrls = { paper: null, answer: null };
+  document.getElementById('vMeta').textContent = currentItem.subject + ' • ' + currentItem.year;
+  document.getElementById('vTitle').textContent = currentItem.title;
+  document.getElementById('modal').classList.add('open');
+  switchDoc(doc);
+}
+
+function closeViewer() {
+  renderToken++;
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('pages').innerHTML = '';
+}
+
+function changeZoom(d) {
+  pdfZoom = Math.min(3, Math.max(0.5, pdfZoom + d));
+  if (currentItem) switchDoc(currentDoc);
+}
+
+function switchDoc(doc) {
+  currentDoc = doc;
+  if (!currentItem) return;
+  document.getElementById('tabPaper').className = 'vbtn' + (doc === 'paper' ? ' on-paper' : '');
+  document.getElementById('tabAnswer').className = 'vbtn' + (doc === 'answer' ? ' on-answer' : '');
+  var file = doc === 'answer' ? currentItem.answer : currentItem.paper;
+  document.getElementById('fileName').textContent =
+    (doc === 'answer' ? 'Answer Sheet' : 'Question Paper') + ' — ' + file;
+  document.getElementById('pages').innerHTML = '';
+  renderPdf(localUrls[doc] || file, ++renderToken);
+}
+
+async function renderPdf(url, token) {
+  var status = document.getElementById('status');
+  var pages = document.getElementById('pages');
+  status.textContent = 'Loading...';
+  try {
+    if (!window.pdfjsLib) throw new Error('pdf.min.js na');
+    var pdf = await pdfjsLib.getDocument(url).promise;
+    if (token !== renderToken) return;
+    var width = Math.min(pages.clientWidth - 16, 900) * pdfZoom;
+    for (var n = 1; n <= pdf.numPages; n++) {
+      if (token !== renderToken) return;
+      status.textContent = 'Loading page ' + n + ' / ' + pdf.numPages + '...';
+      var page = await pdf.getPage(n);
+      var base = page.getViewport({ scale: 1 });
+      var scale = (width / base.width) * Math.min(window.devicePixelRatio || 1, 2);
+      var vp = page.getViewport({ scale: scale });
+      var canvas = document.createElement('canvas');
+      canvas.width = vp.width; canvas.height = vp.height;
+      canvas.style.width = width + 'px';
+      pages.appendChild(canvas);
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
     }
+    if (token === renderToken) status.textContent = pdf.numPages + ' pages';
+  } catch (e) {
+    if (token === renderToken) status.textContent = 'PDF eka open karanna ba: ' + e.message;
+  }
+}
 
-    const yearSelect = document.getElementById('yearSelect');
-    for (let y = 2026; y >= 2011; y--) {
-      const opt = document.createElement('option');
-      opt.value = String(y); opt.textContent = String(y);
-      yearSelect.appendChild(opt);
-    }
+function loadLocal(input) {
+  var f = input.files && input.files[0];
+  if (!f) return;
+  localUrls[currentDoc] = URL.createObjectURL(f);
+  switchDoc(currentDoc);
+  input.value = '';
+}
 
-    function setSubject(sub) {
-      selectedSubject = sub;
-      document.querySelectorAll('#subjectTabs button').forEach(btn => {
-        btn.className = btn.dataset.subject === sub
-          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white cursor-pointer'
-          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer';
-      });
-      renderPapers();
-    }
+document.addEventListener('deviceready', function () {
+  document.addEventListener('backbutton', function () {
+    if (document.getElementById('modal').classList.contains('open')) closeViewer();
+    else if (navigator.app) navigator.app.exitApp();
+  }, false);
+}, false);
 
-    function escapeText(s) {
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    function renderPapers() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const yr = document.getElementById('yearSelect').value;
-      const grid = document.getElementById('papersGrid');
-      const filtered = items.filter(item => {
-        const okSub = selectedSubject === 'ALL' || item.subject === selectedSubject;
-        const okYr = yr === 'ALL' || String(item.year) === yr;
-        const okQ = !q || item.title.toLowerCase().includes(q) || item.subject.toLowerCase().includes(q) || String(item.year).includes(q);
-        return okSub && okYr && okQ;
-      });
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No papers found.</div>';
-        return;
-      }
-      grid.innerHTML = filtered.map(item => `
-        <article class="bg-white rounded-2xl border border-slate-200 flex flex-col justify-between overflow-hidden">
-          <div class="p-5">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${SUBJECTS[item.subject].pill}">${item.subject}</span>
-              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white">${item.year}</span>
-            </div>
-            <h2 class="text-base font-extrabold text-slate-900 leading-snug">${escapeText(item.title)}</h2>
-          </div>
-          <div class="px-5 py-3.5 bg-[#FAF9F6] border-t border-slate-100 flex items-center gap-2">
-            <button type="button" onclick="openViewer('${item.id}','paper')" class="flex-1 px-3 py-2.5 rounded-xl bg-indigo-700 text-white text-xs font-bold cursor-pointer"><i class="fa-regular fa-file-pdf mr-1"></i>View Paper</button>
-            <button type="button" onclick="openViewer('${item.id}','answer')" class="flex-1 px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-file-circle-check mr-1"></i>Answer Sheet</button>
-            <a href="${escapeText(item.paperPath)}" download="${escapeText(item.paperFile)}" title="Download Paper" class="w-10 h-10 rounded-xl bg-white text-slate-700 border border-slate-200 flex items-center justify-center shrink-0"><i class="fa-solid fa-download text-xs"></i></a>
-          </div>
-        </article>`).join('');
-    }
-
-    function openViewer(id, docType) {
-      const found = items.find(x => x.id === id);
-      if (!found) return;
-      currentItem = found;
-      localUrls = { paper: null, answer: null };
-      document.getElementById('viewerMeta').textContent = found.subject + ' • ' + found.year;
-      document.getElementById('viewerTitle').textContent = found.title;
-      document.getElementById('viewerModal').classList.remove('hidden');
-      switchDoc(docType);
-    }
-
-    function closeViewer() {
-      renderToken++;
-      document.getElementById('viewerModal').classList.add('hidden');
-      document.getElementById('viewerBody').innerHTML = '';
-    }
-
-    async function renderPdf(url, token) {
-      const status = document.getElementById('pdfStatus');
-      const pagesEl = document.getElementById('pdfPages');
-      try {
-        if (!window.pdfjsLib) throw new Error('pdf.min.js load wela na');
-        const pdf = await pdfjsLib.getDocument(url).promise;
-        if (token !== renderToken) return;
-        const width = Math.min(pagesEl.clientWidth - 16, 900);
-        for (let n = 1; n <= pdf.numPages; n++) {
-          if (token !== renderToken) return;
-          status.textContent = 'Loading page ' + n + ' / ' + pdf.numPages + '...';
-          const page = await pdf.getPage(n);
-          const base = page.getViewport({ scale: 1 });
-          const scale = (width / base.width) * Math.min(window.devicePixelRatio || 1, 2);
-          const viewport = page.getViewport({ scale: scale });
-          const canvas = document.createElement('canvas');
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
-          pagesEl.appendChild(canvas);
-          await page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise;
-        }
-        if (token === renderToken) status.textContent = pdf.numPages + ' pages';
-      } catch (err) {
-        if (token === renderToken) status.textContent = 'PDF eka open karanna ba: ' + err.message;
-      }
-    }
-
-    function switchDoc(docType) {
-      currentDocType = docType;
-      if (!currentItem) return;
-      const isAns = docType === 'answer';
-      document.getElementById('tabPaper').className = !isAns
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 cursor-pointer';
-      document.getElementById('tabAnswer').className = isAns
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white cursor-pointer'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 cursor-pointer';
-
-      const fileName = isAns ? currentItem.answerFile : currentItem.paperFile;
-      const url = localUrls[docType] || (isAns ? currentItem.answerPath : currentItem.paperPath);
-      const label = isAns ? 'Answer Sheet' : 'Question Paper';
-
-      document.getElementById('viewerBody').innerHTML = `
-        <div class="px-4 py-2 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-slate-700">${escapeText(label)} — ${escapeText(fileName)}</span>
-          <span id="pdfStatus" class="text-xs text-slate-500">Loading...</span>
-        </div>
-        <div id="pdfPages" class="flex-grow overflow-y-auto p-2 bg-slate-200"></div>`;
-
-      renderPdf(url, ++renderToken);
-    }
-
-    function loadLocalPdf(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      localUrls[currentDocType] = URL.createObjectURL(file);
-      switchDoc(currentDocType);
-      input.value = '';
-    }
-
-    renderPapers();
-  </script>
+render();
+</script>
 </body>
 </html>
