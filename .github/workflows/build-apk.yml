@@ -32,7 +32,7 @@ jobs:
 
       - name: Build APK from TWA
         run: |
-          bubblewrap init --manifest=https://vinuraransila0213-bot.github.io/Tech-Stream/manifest.json --directory=./android-app <<< $'\n\n\n\n\n\n\n\n\n\n'
+          yes "" | bubblewrap init --manifest=https://vinuraransila0213-bot.github.io/Tech-Stream/manifest.json --directory=./android-app
           cd android-app
           bubblewrap build --skipPwaValidation
 
