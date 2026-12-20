@@ -41,6 +41,8 @@ jobs:
           PY
           rm -rf www/*
           cp ../*.html ../*.pdf ../*.png ../*.json ../*.js www/ 2>/dev/null || true
+          curl -L -o www/pdf.min.js https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js
+          curl -L -o www/pdf.worker.min.js https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js
           sed -i 's#</body>#<script src="cordova.js"></script></body>#' www/index.html
           ls -lh www | head -20
           du -sh www
