@@ -11,6 +11,6 @@
     "appId": "com.techstream.app",
     "productName": "Tech-Stream",
     "files": ["main.js", "index.html", "manifest.json", "sw.js", "icon-192.png", "icon-512.png", "pdf.min.js", "pdf.worker.min.js", "*.pdf"],
-    "win": { "target": "portable" }
+    "win": { "target": "nsis" }
   }
 }
