@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tech Stream Past Papers and Answers</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -237,6 +239,8 @@ document.addEventListener('deviceready', function () {
     else if (navigator.app) navigator.app.exitApp();
   }, false);
 }, false);
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
 render();
 </script>
