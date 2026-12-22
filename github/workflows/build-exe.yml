@@ -1,1 +1,21 @@
-
+name: Build EXE
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get pdf.js for offline
+        run: |
+          curl -L -o pdf.min.js https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js
+          curl -L -o pdf.worker.min.js https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js
+          (Get-Content index.html) -replace 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdf.min.js' -replace 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js','pdf.worker.min.js' | Set-Content index.html
+      - run: npm install
+      - run: npx electron-builder --win portable
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tech-Stream-EXE
+          path: dist/*.exe
